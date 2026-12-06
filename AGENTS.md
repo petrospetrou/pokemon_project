@@ -54,7 +54,7 @@ Ownership is responsibility, not isolation. Everyone should understand the datas
 
 **Person 2 maintains; everyone contributes.** Keep installation guidance, imports, relative paths, seed, device selection, shared settings, and reusable helpers here. Add model construction and saved-model loading functions here so evaluation/demo can rebuild the model without running training.
 
-The template implements basic folder/seed setup only. Third-party imports and model/data helpers are placeholders. Record exact package versions once the environment works. In Colab, mount/copy the project, set the root override, and save important outputs to persistent storage before the session ends. Free GPU access is not guaranteed.
+Phase 0 implements shared imports, paths, seeds, device selection, experiment settings, and reusable data/model helpers, including saved-model loading. Tested local package versions are recorded in the notebook and captured in saved model configurations. Dataset approval, training, and evaluation remain in their assigned phases. In Colab, mount/copy the project, set the root override, and save important outputs to persistent storage before the session ends. Free GPU access is not guaranteed; CUDA execution and Colab remain unverified.
 
 ## Phase 1 — Inspect and approve data
 
