@@ -110,3 +110,13 @@ Export slides to `evaluation/` only if required. Silhouettes remain optional and
 ## Instructions for coding assistants
 
 Preserve the three-folder structure and single notebook. Work within the requested phase and keep common definitions in Phase 0. Do not add a web app or extra project folders without a request. Never fabricate results or train/download merely to fill a template. Validate notebook format and Python syntax for template changes; use small data/model checks once implementation begins.
+
+## Phase checklist
+
+- [x] Phase 0 — Shared setup
+- [ ] Phase 1 — Inspect and approve data
+- [ ] Phase 2 — Prepare data
+- [ ] Phase 3 — Build and train
+- [ ] Phase 4 — Evaluate and plot
+- [ ] Phase 5 — Explain and demonstrate
+- [ ] Phase 6 — Final review
