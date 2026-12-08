@@ -8,9 +8,9 @@ Build a model that identifies a Pokémon from a full image. A pretrained Vision 
 - **Timeline:** 10 days from the agreed start date.
 - **Environment:** Local Jupyter preferred; free Google Colab GPU as a fallback.
 - **Scope:** Full images first. Silhouette recognition is optional after the core work is complete.
-- **Dataset candidate:** https://huggingface.co/datasets/keremberke/pokemon-classification
+- **Dataset (accepted with corrections in Phase 1):** https://huggingface.co/datasets/keremberke/pokemon-classification, revision `a0b014ffa0bf56b0a490676d298b3d73ca52b8d6`
 
-The dataset still needs an audit. Supported Pokémon names come from its verified classes, not every existing Pokémon. Team names, exact deadline, local GPU specifications, and course requirements remain to be confirmed.
+The Phase 1 audit verified 6,991 images in 150 classes (not the 110 shown on the dataset page). The published splits are not used because they divide the classes almost alphabetically; Phase 2 builds new stratified splits and keeps duplicate groups together. Details are in the notebook's Phase 1 audit summary and `data/audit_summary.json`. Supported Pokémon names come from these verified classes, not every existing Pokémon. Team names, exact deadline, local GPU specifications, and course requirements remain to be confirmed.
 
 ## Simple structure
 
@@ -114,7 +114,7 @@ Preserve the three-folder structure and single notebook. Work within the request
 ## Phase checklist
 
 - [x] Phase 0 — Shared setup
-- [ ] Phase 1 — Inspect and approve data
+- [x] Phase 1 — Inspect and approve data
 - [ ] Phase 2 — Prepare data
 - [ ] Phase 3 — Build and train
 - [ ] Phase 4 — Evaluate and plot
