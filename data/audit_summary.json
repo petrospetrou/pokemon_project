@@ -1,0 +1,42 @@
+{
+  "dataset_id": "keremberke/pokemon-classification",
+  "revision": "a0b014ffa0bf56b0a490676d298b3d73ca52b8d6",
+  "license_statement": "Public Domain (README.dataset.txt in the source repository)",
+  "images": 6991,
+  "classes": 150,
+  "source_split_images": {
+    "train": 4869,
+    "valid": 1390,
+    "test": 732
+  },
+  "source_split_classes": {
+    "test": 21,
+    "train": 110,
+    "valid": 35
+  },
+  "classes_in_all_source_splits": [
+    "Alakazam",
+    "Charizard",
+    "Ekans",
+    "Poliwrath",
+    "Zubat"
+  ],
+  "unreadable_files": 0,
+  "image_sizes": {
+    "224x224": 6991
+  },
+  "byte_identical_files": 0,
+  "images_per_class_min_median_max": [
+    35,
+    46.5,
+    66
+  ],
+  "near_duplicate_method": "64-bit pHash, plain and mirrored, Hamming distance",
+  "pairs_distance_le_2": 82,
+  "same_class_pairs_distance_le_10": 347,
+  "duplicate_groups": 257,
+  "images_in_duplicate_groups": 572,
+  "groups_across_source_splits": 14,
+  "same_picture_two_labels_pairs": 3,
+  "different_label_pairs_to_review": 24
+}

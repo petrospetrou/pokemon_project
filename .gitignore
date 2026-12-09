@@ -1,0 +1,7 @@
+# Windows download-zone metadata (invalid file names on Windows)
+*:Zone.Identifier
+
+# Downloaded dataset files (re-created by notebook cell 1.1)
+data/images/
+data/cache/
+data/audit_inventory.csv
