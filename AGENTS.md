@@ -10,7 +10,7 @@ Build a model that identifies a Pokémon from a full image. A pretrained Vision 
 - **Scope:** Full images first. Silhouette recognition is optional after the core work is complete.
 - **Dataset (accepted with corrections in Phase 1):** https://huggingface.co/datasets/keremberke/pokemon-classification, revision `a0b014ffa0bf56b0a490676d298b3d73ca52b8d6`
 
-The Phase 1 audit verified 6,991 images in 150 classes (not the 110 shown on the dataset page). The published splits are not used because they divide the classes almost alphabetically; Phase 2 builds new stratified splits and keeps duplicate groups together. Details are in the notebook's Phase 1 audit summary and `data/audit_summary.json`. Supported Pokémon names come from these verified classes, not every existing Pokémon. Team names, exact deadline, local GPU specifications, and course requirements remain to be confirmed.
+The Phase 1 audit verified 6,991 images in 150 classes (not the 110 shown on the dataset page). The published splits are not used because they divide the classes almost alphabetically; Phase 2 built new stratified 70/15/15 splits over all 150 classes (4,832 train / 1,056 validation / 1,013 test images after 90 documented exclusions) and keeps duplicate groups together. Images are stored as `data/images/<class name>/<file>`; only the `split` column of `data/split_manifest.csv` says which split an image belongs to. Details are in the notebook's Phase 1 audit summary and Phase 2 decision table, `data/audit_summary.json`, and `data/split_decisions.json`. Supported Pokémon names come from these verified classes, not every existing Pokémon. Team names, exact deadline, local GPU specifications, and course requirements remain to be confirmed.
 
 ## Simple structure
 
@@ -115,7 +115,7 @@ Preserve the three-folder structure and single notebook. Work within the request
 
 - [x] Phase 0 — Shared setup
 - [x] Phase 1 — Inspect and approve data
-- [ ] Phase 2 — Prepare data
+- [x] Phase 2 — Prepare data
 - [ ] Phase 3 — Build and train
 - [ ] Phase 4 — Evaluate and plot
 - [ ] Phase 5 — Explain and demonstrate
