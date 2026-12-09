@@ -1,0 +1,41 @@
+{
+  "decided_by": "Person 1",
+  "decided_on": "2026-12-09",
+  "seed": 42,
+  "dataset_id": "keremberke/pokemon-classification",
+  "dataset_revision": "a0b014ffa0bf56b0a490676d298b3d73ca52b8d6",
+  "D1_split_fractions": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15,
+    "why": "about 7 validation and 7 test images per class; may be revisited if results call for it, as a documented change"
+  },
+  "D2_two_name_pictures": {
+    "action": "all copies excluded",
+    "files": 28,
+    "why": "the correct class could not be determined with confidence"
+  },
+  "D3_repeated_pictures": {
+    "action": "one file kept per confirmed drawing; doubtful pairs kept and grouped",
+    "files_excluded": 62,
+    "why": "each drawing should count once; flips are already a training augmentation"
+  },
+  "D4_duplicate_groups": "every Phase 1 duplicate_group stays inside one split",
+  "D5_source_splits": "not used (Phase 1 decision)",
+  "D6_layout_and_ids": "images stored as data/images/<class>/<file>, ids are <class>/<file>; the source archive name is kept only in the source_split column",
+  "images_before": 6991,
+  "images_excluded": 90,
+  "images_kept": 6901,
+  "classes": 150,
+  "split_sizes": {
+    "train": 4832,
+    "validation": 1056,
+    "test": 1013
+  },
+  "per_class_min": {
+    "train": 25,
+    "validation": 5,
+    "test": 5
+  },
+  "duplicate_groups_kept_whole": 253
+}
