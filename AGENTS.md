@@ -78,6 +78,8 @@ Save `evaluation/best_model.pt`, `evaluation/model_config.json`, and `evaluation
 
 **Handoff:** selected model/config/history and precise loading instructions for Persons 3 and 4.
 
+Phase 3 code is implemented in notebook cells 3.1–3.3, with reusable epoch-metric and data-provenance helpers in Phase 0. Run Phase 0 → 3.1 → 3.2 → 3.3; existing Phase 2 files are loaded without rerunning the audit/split assignment. Cell 3.1 downloads pretrained weights on first use; 3.2 trains only the head and saves validation-selected artifacts; 3.3 also works directly after Phase 0 to verify a saved run without retraining. Existing artifacts are protected unless `ALLOW_TRAINING_OVERWRITE` is explicitly enabled after archiving a previous run. Full training is pending at Person 2's request, so Phase 3 remains unchecked. After training, share the ignored checkpoint outside Git alongside its matching configuration/history and record the actual access location in the notebook handoff.
+
 ## Phase 4 — Evaluate and plot
 
 **Person 3 owns; Person 2 helps with loading.** Reload the selected checkpoint, mapping, and test manifest. Use validation data while developing evaluation; run final held-out evaluation after model selection. Report top-1 accuracy, macro-F1, per-class precision/recall/F1/support, and a most-frequent-training-class baseline. Top-3 accuracy is optional.
