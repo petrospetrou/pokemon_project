@@ -1,0 +1,350 @@
+{
+  "seed": 42,
+  "pretrained_model_id": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+  "hidden_dim": 256,
+  "dropout": 0.4,
+  "batch_size": 32,
+  "num_workers": 0,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "max_epochs": 15,
+  "checkpoint_selection_metric": "validation_macro_f1",
+  "checkpoint_secondary_metric": "validation_accuracy",
+  "schema_version": 1,
+  "class_names": [
+    "Abra",
+    "Aerodactyl",
+    "Alakazam",
+    "Alolan Sandslash",
+    "Arbok",
+    "Arcanine",
+    "Articuno",
+    "Beedrill",
+    "Bellsprout",
+    "Blastoise",
+    "Bulbasaur",
+    "Butterfree",
+    "Caterpie",
+    "Chansey",
+    "Charizard",
+    "Charmander",
+    "Charmeleon",
+    "Clefable",
+    "Clefairy",
+    "Cloyster",
+    "Cubone",
+    "Dewgong",
+    "Diglett",
+    "Ditto",
+    "Dodrio",
+    "Doduo",
+    "Dragonair",
+    "Dragonite",
+    "Dratini",
+    "Drowzee",
+    "Dugtrio",
+    "Eevee",
+    "Ekans",
+    "Electabuzz",
+    "Electrode",
+    "Exeggcute",
+    "Exeggutor",
+    "Farfetchd",
+    "Fearow",
+    "Flareon",
+    "Gastly",
+    "Gengar",
+    "Geodude",
+    "Gloom",
+    "Golbat",
+    "Goldeen",
+    "Golduck",
+    "Golem",
+    "Graveler",
+    "Grimer",
+    "Growlithe",
+    "Gyarados",
+    "Haunter",
+    "Hitmonchan",
+    "Hitmonlee",
+    "Horsea",
+    "Hypno",
+    "Ivysaur",
+    "Jigglypuff",
+    "Jolteon",
+    "Jynx",
+    "Kabuto",
+    "Kabutops",
+    "Kadabra",
+    "Kakuna",
+    "Kangaskhan",
+    "Kingler",
+    "Koffing",
+    "Krabby",
+    "Lapras",
+    "Lickitung",
+    "Machamp",
+    "Machoke",
+    "Machop",
+    "Magikarp",
+    "Magmar",
+    "Magnemite",
+    "Magneton",
+    "Mankey",
+    "Marowak",
+    "Meowth",
+    "Metapod",
+    "Mew",
+    "Mewtwo",
+    "Moltres",
+    "MrMime",
+    "Muk",
+    "Nidoking",
+    "Nidoqueen",
+    "Nidorina",
+    "Nidorino",
+    "Ninetales",
+    "Oddish",
+    "Omanyte",
+    "Omastar",
+    "Onix",
+    "Paras",
+    "Parasect",
+    "Persian",
+    "Pidgeot",
+    "Pidgeotto",
+    "Pidgey",
+    "Pikachu",
+    "Pinsir",
+    "Poliwag",
+    "Poliwhirl",
+    "Poliwrath",
+    "Ponyta",
+    "Porygon",
+    "Primeape",
+    "Psyduck",
+    "Raichu",
+    "Rapidash",
+    "Raticate",
+    "Rattata",
+    "Rhydon",
+    "Rhyhorn",
+    "Sandshrew",
+    "Sandslash",
+    "Scyther",
+    "Seadra",
+    "Seaking",
+    "Seel",
+    "Shellder",
+    "Slowbro",
+    "Slowpoke",
+    "Snorlax",
+    "Spearow",
+    "Squirtle",
+    "Starmie",
+    "Staryu",
+    "Tangela",
+    "Tauros",
+    "Tentacool",
+    "Tentacruel",
+    "Vaporeon",
+    "Venomoth",
+    "Venonat",
+    "Venusaur",
+    "Victreebel",
+    "Vileplume",
+    "Voltorb",
+    "Vulpix",
+    "Wartortle",
+    "Weedle",
+    "Weepinbell",
+    "Weezing",
+    "Wigglytuff",
+    "Zapdos",
+    "Zubat"
+  ],
+  "num_classes": 150,
+  "preprocessing": {
+    "input_size": [
+      3,
+      224,
+      224
+    ],
+    "interpolation": "bicubic",
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "crop_pct": 0.9,
+    "crop_mode": "center"
+  },
+  "training_augmentation": {
+    "scale": [
+      0.8,
+      1.0
+    ],
+    "hflip": 0.5,
+    "color_jitter": 0.1
+  },
+  "environment": {
+    "python": "3.14.4",
+    "packages": {
+      "torch": "2.15.0",
+      "torchvision": "0.29.2",
+      "timm": "1.0.31",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "scikit-learn": "1.9.1",
+      "pillow": "13.0.0",
+      "ipykernel": "7.4.0"
+    },
+    "device": "cpu",
+    "cuda_runtime": "13.2"
+  },
+  "data_provenance": {
+    "dataset_id": "keremberke/pokemon-classification",
+    "dataset_revision": "a0b014ffa0bf56b0a490676d298b3d73ca52b8d6",
+    "split_sizes": {
+      "train": 4832,
+      "validation": 1056,
+      "test": 1013
+    },
+    "split_decisions": {
+      "decided_by": "Person 1",
+      "decided_on": "2026-12-09",
+      "seed": 42,
+      "dataset_id": "keremberke/pokemon-classification",
+      "dataset_revision": "a0b014ffa0bf56b0a490676d298b3d73ca52b8d6",
+      "D1_split_fractions": {
+        "train": 0.7,
+        "validation": 0.15,
+        "test": 0.15,
+        "why": "about 7 validation and 7 test images per class; may be revisited if results call for it, as a documented change"
+      },
+      "D2_two_name_pictures": {
+        "action": "all copies excluded",
+        "files": 28,
+        "why": "the correct class could not be determined with confidence"
+      },
+      "D3_repeated_pictures": {
+        "action": "one file kept per confirmed drawing; doubtful pairs kept and grouped",
+        "files_excluded": 62,
+        "why": "each drawing should count once; flips are already a training augmentation"
+      },
+      "D4_duplicate_groups": "every Phase 1 duplicate_group stays inside one split",
+      "D5_source_splits": "not used (Phase 1 decision)",
+      "D6_layout_and_ids": "images stored as data/images/<class>/<file>, ids are <class>/<file>; the source archive name is kept only in the source_split column",
+      "images_before": 6991,
+      "images_excluded": 90,
+      "images_kept": 6901,
+      "classes": 150,
+      "split_sizes": {
+        "train": 4832,
+        "validation": 1056,
+        "test": 1013
+      },
+      "per_class_min": {
+        "train": 25,
+        "validation": 5,
+        "test": 5
+      },
+      "duplicate_groups_kept_whole": 253
+    },
+    "files_sha256": {
+      "audit_summary.json": "3ef8fb8aef0efd9928b6899c4fa5d711f4a0c6c99385c34e59ad80110632db55",
+      "split_decisions.json": "fa1b535e1418506ae2707bfe18d8f0ad8b21453f05682c154f3a6c4e8b333463",
+      "split_manifest.csv": "aedba4a04591be3f20837544d994cd7e199b452123224bb5fcd8f48f24437e78",
+      "class_to_idx.json": "0036192352dbab286a0f24f3d11511abc4cfe2872fd35ae6d7d2ac09158d1cb5"
+    }
+  },
+  "architecture": {
+    "mlp_widths": [
+      192,
+      256,
+      150
+    ],
+    "activation": "ReLU",
+    "dropout": 0.4,
+    "encoder_frozen": true
+  },
+  "encoder_pretrained_cfg": {
+    "url": "https://storage.googleapis.com/vit_models/augreg/Ti_16-i21k-300ep-lr_0.001-aug_none-wd_0.03-do_0.0-sd_0.0--imagenet2012-steps_20k-lr_0.03-res_224.npz",
+    "hf_hub_id": "timm/vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+    "architecture": "vit_tiny_patch16_224",
+    "tag": "augreg_in21k_ft_in1k",
+    "custom_load": true,
+    "input_size": [
+      3,
+      224,
+      224
+    ],
+    "fixed_input_size": true,
+    "interpolation": "bicubic",
+    "crop_pct": 0.9,
+    "crop_mode": "center",
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "num_classes": 1000,
+    "pool_size": null,
+    "first_conv": "patch_embed.proj",
+    "classifier": "head",
+    "license": "apache-2.0"
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08
+  },
+  "loss": "CrossEntropyLoss (unweighted, mean reduction, raw logits)",
+  "optimization": {
+    "trial": "dropout_04",
+    "changed_setting": {
+      "dropout": 0.4
+    },
+    "baseline_files_sha256": {
+      "model": "7c0597b3fe23ea1b6c4956c18cb017b3e85ea983897a6e6fa43c529f9c49f7df",
+      "config": "faef21319cfed84a879b9ed81663ce91b05d959dbdd8ed2456b2eaaeca79ff76",
+      "history": "b5d1c33b16cc85c83c7a4abb145c58184c3464ccaa57aa7060b3761e987d847e"
+    },
+    "initialization": "fresh seeded head; frozen encoder copied from baseline checkpoint"
+  },
+  "run_started_utc": "2026-12-10T06:52:33.566733+00:00",
+  "early_stopping": {
+    "patience": 4,
+    "min_delta": 0.0,
+    "monitor": "(validation_macro_f1, validation_accuracy)"
+  },
+  "training_run": {
+    "status": "complete",
+    "completed_epochs": 15,
+    "early_stopped": false
+  },
+  "selection": {
+    "epoch": 11,
+    "validation_metrics": {
+      "loss": 0.8267187232320959,
+      "accuracy": 0.7992424242424242,
+      "macro_f1": 0.7916356760926017,
+      "samples": 1056
+    },
+    "rule": "max(validation_macro_f1, validation_accuracy); earliest exact tie"
+  }
+}

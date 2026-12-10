@@ -1,0 +1,35 @@
+{
+  "winner": {
+    "run": "weight_decay_001",
+    "dropout": 0.2,
+    "weight_decay": 0.01,
+    "selected_epoch": 12,
+    "completed_epochs": 15,
+    "validation_loss": 0.8342278243014307,
+    "validation_accuracy": 0.8020833333333334,
+    "validation_macro_f1": 0.7947096580177075,
+    "delta_macro_f1": 0.003494573601117823
+  },
+  "artifacts": {
+    "model": {
+      "relative_path": "evaluation/reg_v1_weight_decay_001_best_model.pt",
+      "sha256": "e7a0b0105fb99dc7d5741914bba3b43e46e51119ccbf5c5374756efce3dce22a"
+    },
+    "config": {
+      "relative_path": "evaluation/reg_v1_weight_decay_001_model_config.json",
+      "sha256": "7ca9db6259011de5909609603cd573975157b527b77c7e4cc5d0e102ed2a1689"
+    },
+    "history": {
+      "relative_path": "evaluation/reg_v1_weight_decay_001_training_history.csv",
+      "sha256": "2d20bb6a30da26aa91587b9fb6d2447fed426fa7fabfc4a3fbc4931a17675763"
+    }
+  },
+  "rule": "max(validation_macro_f1, validation_accuracy); retain baseline on exact tie",
+  "data_files_sha256": {
+    "audit_summary.json": "3ef8fb8aef0efd9928b6899c4fa5d711f4a0c6c99385c34e59ad80110632db55",
+    "split_decisions.json": "fa1b535e1418506ae2707bfe18d8f0ad8b21453f05682c154f3a6c4e8b333463",
+    "split_manifest.csv": "aedba4a04591be3f20837544d994cd7e199b452123224bb5fcd8f48f24437e78",
+    "class_to_idx.json": "0036192352dbab286a0f24f3d11511abc4cfe2872fd35ae6d7d2ac09158d1cb5"
+  },
+  "selected_utc": "2026-12-10T08:02:29.106118+00:00"
+}
