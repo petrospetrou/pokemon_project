@@ -1,0 +1,12 @@
+# Keep provenance and run metadata byte-stable on Windows and Linux.
+data/*.csv text eol=lf
+data/*.json text eol=lf
+evaluation/*.csv text eol=lf
+evaluation/*.json text eol=lf
+notebooks/*.ipynb text eol=lf
+
+# Never apply text conversion to images, weights, or release bundles.
+*.png binary
+*.pt binary
+*.pth binary
+*.zip binary
