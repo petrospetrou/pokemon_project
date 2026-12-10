@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "release_tag": "phase3-vit-tiny-v1",
+  "release_url": "https://github.com/petrospetrou/pokemon_project/releases/tag/phase3-vit-tiny-v1",
+  "download_url": "https://github.com/petrospetrou/pokemon_project/releases/download/phase3-vit-tiny-v1/phase3-vit-tiny-v1.zip",
+  "bundle_filename": "phase3-vit-tiny-v1.zip",
+  "bundle_sha256": "1bae4393b38aeb20358ee256bf249067b45b7cc8f6289c2cc646249541368a5c",
+  "bundle_bytes": 20862215,
+  "checkpoint_sha256": "e7a0b0105fb99dc7d5741914bba3b43e46e51119ccbf5c5374756efce3dce22a",
+  "files_sha256": {
+    "evaluation/best_model.pt": "e7a0b0105fb99dc7d5741914bba3b43e46e51119ccbf5c5374756efce3dce22a",
+    "evaluation/model_config.json": "7ca9db6259011de5909609603cd573975157b527b77c7e4cc5d0e102ed2a1689",
+    "evaluation/training_history.csv": "2d20bb6a30da26aa91587b9fb6d2447fed426fa7fabfc4a3fbc4931a17675763",
+    "data/class_to_idx.json": "0036192352dbab286a0f24f3d11511abc4cfe2872fd35ae6d7d2ac09158d1cb5"
+  },
+  "selection": {
+    "epoch": 12,
+    "validation_metrics": {
+      "loss": 0.8342278243014307,
+      "accuracy": 0.8020833333333334,
+      "macro_f1": 0.7947096580177075,
+      "samples": 1056
+    },
+    "rule": "max(validation_macro_f1, validation_accuracy); earliest exact tie"
+  },
+  "pretrained_model_id": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+  "pretrained_weights_license": "Apache-2.0",
+  "pretrained_model_card": "https://huggingface.co/timm/vit_tiny_patch16_224.augreg_in21k_ft_in1k"
+}

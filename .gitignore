@@ -5,3 +5,8 @@
 data/images/
 data/cache/
 data/audit_inventory.csv
+
+# Full encoder/head checkpoints (share outside Git; config/history stay reviewable)
+evaluation/*.pt
+evaluation/*.pth
+evaluation/*.zip

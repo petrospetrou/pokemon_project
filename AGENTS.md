@@ -78,6 +78,8 @@ Save `evaluation/best_model.pt`, `evaluation/model_config.json`, and `evaluation
 
 **Handoff:** selected model/config/history and precise loading instructions for Persons 3 and 4.
 
+Saved-model users run **Phase 0 → 3.3**, after obtaining the [selected model bundle](https://github.com/petrospetrou/pokemon_project/releases/download/phase3-vit-tiny-v1/phase3-vit-tiny-v1.zip) and images; 3.1–3.2 skip by default and require explicit opt-in for retraining. The notebook handoff records results, checksums, licence, and the optional 3.4 comparison; teammate Jupyter/Windows verification and Phase 4 test evaluation remain pending.
+
 ## Phase 4 — Evaluate and plot
 
 **Person 3 owns; Person 2 helps with loading.** Reload the selected checkpoint, mapping, and test manifest. Use validation data while developing evaluation; run final held-out evaluation after model selection. Report top-1 accuracy, macro-F1, per-class precision/recall/F1/support, and a most-frequent-training-class baseline. Top-3 accuracy is optional.
