@@ -6,7 +6,7 @@
   "batch_size": 32,
   "num_workers": 0,
   "learning_rate": 0.001,
-  "weight_decay": 0.0001,
+  "weight_decay": 0.01,
   "max_epochs": 15,
   "checkpoint_selection_metric": "validation_macro_f1",
   "checkpoint_secondary_metric": "validation_accuracy",
@@ -314,13 +314,35 @@
     "eps": 1e-08
   },
   "loss": "CrossEntropyLoss (unweighted, mean reduction, raw logits)",
-  "run_started_utc": "2026-12-09T14:13:30.420130+00:00",
+  "optimization": {
+    "trial": "weight_decay_001",
+    "changed_setting": {
+      "weight_decay": 0.01
+    },
+    "baseline_files_sha256": {
+      "model": "7c0597b3fe23ea1b6c4956c18cb017b3e85ea983897a6e6fa43c529f9c49f7df",
+      "config": "faef21319cfed84a879b9ed81663ce91b05d959dbdd8ed2456b2eaaeca79ff76",
+      "history": "b5d1c33b16cc85c83c7a4abb145c58184c3464ccaa57aa7060b3761e987d847e"
+    },
+    "initialization": "fresh seeded head; frozen encoder copied from baseline checkpoint"
+  },
+  "run_started_utc": "2026-12-10T07:24:19.810781+00:00",
+  "early_stopping": {
+    "patience": 4,
+    "min_delta": 0.0,
+    "monitor": "(validation_macro_f1, validation_accuracy)"
+  },
+  "training_run": {
+    "status": "complete",
+    "completed_epochs": 15,
+    "early_stopped": false
+  },
   "selection": {
     "epoch": 12,
     "validation_metrics": {
-      "loss": 0.8353132704893748,
-      "accuracy": 0.7982954545454546,
-      "macro_f1": 0.7912150844165897,
+      "loss": 0.8342278243014307,
+      "accuracy": 0.8020833333333334,
+      "macro_f1": 0.7947096580177075,
       "samples": 1056
     },
     "rule": "max(validation_macro_f1, validation_accuracy); earliest exact tie"
