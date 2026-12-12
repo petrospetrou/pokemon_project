@@ -6,7 +6,12 @@ data/images/
 data/cache/
 data/audit_inventory.csv
 
-# Full encoder/head checkpoints (share outside Git; config/history stay reviewable)
+# The four agreed Phase 3 checkpoints are versioned at Person 2's request.
+# Other experiment checkpoints and release bundles remain ignored.
 evaluation/*.pt
+!evaluation/best_model.pt
+!evaluation/baseline_best_model.pt
+!evaluation/reg_v1_dropout_04_best_model.pt
+!evaluation/reg_v1_weight_decay_001_best_model.pt
 evaluation/*.pth
 evaluation/*.zip

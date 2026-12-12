@@ -21,7 +21,7 @@ The Phase 1 audit verified 6,991 images in 150 classes (not the 110 shown on the
 | `data/` | Downloaded images/cache, audit notes, split manifest, and class mapping |
 | `evaluation/` | Checkpoint/configuration, training history, predictions, metrics, plots, and any exported slides |
 
-Use these three folders only. Keep model files in `evaluation/` so evaluation and demonstration can reload them. Do not add separate training notebooks, source folders, model folders, or presentation folders. Do not commit large datasets/checkpoints to Git; document how teammates obtain them.
+Use these three folders only. Keep model files in `evaluation/` so evaluation and demonstration can reload them. Do not add separate training notebooks, source folders, model folders, or presentation folders. Do not commit downloaded datasets. At Person 2's explicit request, the four agreed Phase 3 checkpoints are versioned in `evaluation/` alongside their existing configurations/histories; their paths and SHA-256 hashes are in `evaluation/checkpoint_manifest.json`. Other experiment weights and release ZIPs stay ignored. This is the agreed exception to the earlier checkpoint-outside-Git policy.
 
 ## Phases and ownership
 
@@ -78,7 +78,7 @@ Save `evaluation/best_model.pt`, `evaluation/model_config.json`, and `evaluation
 
 **Handoff:** selected model/config/history and precise loading instructions for Persons 3 and 4.
 
-Saved-model users run **Phase 0 → 3.3**, after obtaining the [selected model bundle](https://github.com/petrospetrou/pokemon_project/releases/download/phase3-vit-tiny-v1/phase3-vit-tiny-v1.zip) and images; 3.1–3.2 skip by default and require explicit opt-in for retraining. The notebook handoff records results, checksums, licence, and the optional 3.4 comparison; teammate Jupyter/Windows verification and Phase 4 test evaluation remain pending.
+Saved-model users obtain the four checkpoints and matching metadata by cloning/pulling the model-sharing branch (or main after merge), obtain images via Phase 1.1 if needed, then run **Phase 0 → 3.3**. The original baseline and both trial weights are also in Git, so saved comparison uses **Phase 0 → 3.4a → 3.4c**; 3.4b remains a training cell that protects existing runs and needs a new experiment prefix for retraining. The discarded optional-skip branch is not included. The selected-model release remains an optional backup.
 
 ## Phase 4 — Evaluate and plot
 
