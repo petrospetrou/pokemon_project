@@ -25,5 +25,41 @@
   },
   "pretrained_model_id": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
   "pretrained_weights_license": "Apache-2.0",
-  "pretrained_model_card": "https://huggingface.co/timm/vit_tiny_patch16_224.augreg_in21k_ft_in1k"
+  "pretrained_model_card": "https://huggingface.co/timm/vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+  "checkpoint_storage": "git",
+  "git_checkpoints": {
+    "evaluation/best_model.pt": {
+      "role": "selected final model",
+      "bytes": 22503787,
+      "sha256": "e7a0b0105fb99dc7d5741914bba3b43e46e51119ccbf5c5374756efce3dce22a",
+      "config": "evaluation/model_config.json",
+      "history": "evaluation/training_history.csv",
+      "selected_epoch": 12
+    },
+    "evaluation/baseline_best_model.pt": {
+      "role": "original baseline",
+      "bytes": 22499883,
+      "sha256": "7c0597b3fe23ea1b6c4956c18cb017b3e85ea983897a6e6fa43c529f9c49f7df",
+      "config": "evaluation/baseline_model_config.json",
+      "history": "evaluation/baseline_training_history.csv",
+      "selected_epoch": 12
+    },
+    "evaluation/reg_v1_dropout_04_best_model.pt": {
+      "role": "dropout 0.4 trial",
+      "bytes": 22502827,
+      "sha256": "81726e242c0a374450ebb9f6afb7de4071f184b2c1e808dd712db21d3380fce5",
+      "config": "evaluation/reg_v1_dropout_04_model_config.json",
+      "history": "evaluation/reg_v1_dropout_04_training_history.csv",
+      "selected_epoch": 11
+    },
+    "evaluation/reg_v1_weight_decay_001_best_model.pt": {
+      "role": "weight decay 0.01 trial",
+      "bytes": 22503787,
+      "sha256": "e7a0b0105fb99dc7d5741914bba3b43e46e51119ccbf5c5374756efce3dce22a",
+      "config": "evaluation/reg_v1_weight_decay_001_model_config.json",
+      "history": "evaluation/reg_v1_weight_decay_001_training_history.csv",
+      "selected_epoch": 12
+    }
+  },
+  "pretrained_weights_license_file": "evaluation/pretrained_encoder_LICENSE.txt"
 }
