@@ -2,10 +2,18 @@
 
 ## Submission edition
 
-At the user's explicit request, this branch keeps **two notebooks** in `notebooks/`:
+At the user's explicit request, this branch keeps **three notebooks** in `notebooks/`:
 the original `whos_that_pokemon.ipynb` and the independent professor-facing
-`whos_that_pokemon_submission.ipynb`. This is an exception to the single-notebook rule
+`whos_that_pokemon_submission.ipynb`, plus `whos_that_pokemon_standalone.ipynb`.
+This is an exception to the single-notebook rule
 below; those phase/ownership instructions describe the original notebook.
+
+The standalone edition starts with only its notebook in a working folder. Its added
+bootstrap creates the three standard folders and downloads the required model/metadata
+from public project revision `3480d46c6c92d8c753128f7e4f6db8ac4e20d894`, checking embedded
+SHA-256 digests. Dataset images still use the pinned Hugging Face revision. Internet is
+required on first use; completed, verified files are reused afterward. Keep both existing
+notebooks unchanged when updating this edition, and preserve the same one-switch workflow.
 
 Keep the original notebook unchanged when editing the submission edition. The submission
 notebook has a sequential Run All workflow, no team-management narrative, and one training
@@ -25,6 +33,15 @@ Temporary validation-image fixtures exercised new report generation, cache reuse
 rejection and missing-image archive restoration. Full retraining and CUDA/Windows/Colab
 execution were not performed. The original notebook and existing published artifacts were
 preserved; the submission adds `evaluation/test_summary.png`.
+
+Standalone validation (2026-12-14): every default cell passed in a fresh CPU Jupyter kernel
+whose working folder initially contained only the standalone notebook. It fetched all 18
+model/metadata files through public download URLs and restored all 6,901 manifest images,
+then verified saved results, generated figures and completed the image demo. The existing
+Python environment supplied the packages. Additional checks disabled download calls to
+verify cached reuse, simulated an interrupted transfer to check retry/temporary-file cleanup,
+and verified checksum rejection and preservation of conflicting existing files. Both older
+notebooks and the repository's existing model/data/evaluation files remained unchanged.
 
 ## Project
 
