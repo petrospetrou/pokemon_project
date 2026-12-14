@@ -88,11 +88,40 @@ Save `test_metrics.json`, `per_class_metrics.csv`, `test_predictions.csv`, confu
 
 **Handoff:** verified metrics/figures, error examples, and limitations for Person 4. Do not invent results or tune against the test score.
 
+Person 3's Phase 4 handoff is integrated in the shared notebook and `evaluation/`. The saved
+held-out results cover 1,013 images across 150 classes: top-1 accuracy 79.37%, macro-F1
+0.7907, and top-3 accuracy 92.20%. `test_metrics.json` records checkpoint/prediction
+checksums and the saved evaluation environment. Run **Phase 0 → 4.1 → 4.3** to reload
+and plot saved predictions without repeating inference; 4.2 performs inference and must
+have a documented reason before any test rerun. Use validation while developing changes.
+
+Integration verification (2026-12-14) checked notebook format/Python syntax, artifact
+checksums, manifest/class alignment, all eight overall metrics and all 150 per-class rows.
+Fresh Phase 0 → 4.1 loading and all 4.3 plotting cells passed locally; plots were regenerated
+in temporary storage to preserve the original handoff files. A two-image validation
+inference check passed. No training, downloads, or held-out test inference were repeated.
+The full fresh-kernel workflow, Phase 5, CUDA, and Colab remain for final review.
+
+The subsequent notebook recovery (2026-12-14) preserved local execution outputs,
+including an additional 1,013-image test evaluation, and refreshed audit/split/evaluation
+figures. The reason for that test rerun was not recorded. Its accuracy, macro-F1, and
+top-3 accuracy agree with Person 3's original handoff; the current saved report captures
+the rerun's environment, timing, prediction checksum, and slightly different loss.
+Saved-artifact verification reconfirmed all eight overall metrics, all 150 per-class
+rows, and checkpoint/data/prediction hashes without running inference again. The notebook
+also retains the expected Phase 3.4b `FileExistsError` protecting existing trials.
+
 ## Phase 5 — Explain and demonstrate
 
 **Person 4 owns; everyone contributes; Person 2 helps with inference.** Complete the notebook's problem, dataset, method, results, errors, limitations, references, and contributions. Use saved Phase 4 figures. Add a one-image demo that reloads the model without retraining and shows the predicted name, optionally with top-three scores. Scores are not guaranteed certainty; unfamiliar images may still receive a known-class prediction.
 
 Export slides to `evaluation/` only if required. Silhouettes remain optional and need suitable silhouette data; full-image results do not establish silhouette performance.
+
+The agreed presentation plan is a four-page landscape visual walkthrough PDF for the
+professor's large screen, followed by the notebook's live image demo. Phase 5 Markdown
+specifies the four pages: task/data, model pipeline, verified results, and errors/limitations
+with references/contributions. Export the PDF to `evaluation/` (suggested filename:
+`project_walkthrough.pdf`). The PDF and demo implementation remain pending.
 
 **Handoff:** presentation narrative, working demo, and any required exported slides.
 
@@ -119,6 +148,6 @@ Preserve the three-folder structure and single notebook. Work within the request
 - [x] Phase 1 — Inspect and approve data
 - [x] Phase 2 — Prepare data
 - [ ] Phase 3 — Build and train
-- [ ] Phase 4 — Evaluate and plot
+- [x] Phase 4 — Evaluate and plot
 - [ ] Phase 5 — Explain and demonstrate
 - [ ] Phase 6 — Final review
