@@ -1,5 +1,31 @@
 # Who’s That Pokémon? — Team Project Guide
 
+## Submission edition
+
+At the user's explicit request, this branch keeps **two notebooks** in `notebooks/`:
+the original `whos_that_pokemon.ipynb` and the independent professor-facing
+`whos_that_pokemon_submission.ipynb`. This is an exception to the single-notebook rule
+below; those phase/ownership instructions describe the original notebook.
+
+Keep the original notebook unchanged when editing the submission edition. The submission
+notebook has a sequential Run All workflow, no team-management narrative, and one training
+switch: `SKIP_TRAINING = True` by default. It reloads the supplied checkpoint, verifies the
+fixed metadata and saved test predictions, draws the results, and runs an image demo.
+Missing dependencies/images are retrieved automatically. Setting the switch to `False`
+trains a fresh head with the frozen encoder and saves a separate timestamped run in
+`evaluation/`. Evaluation for a new run records its reason and does not tune on test data.
+Keep all other folder and artifact-integrity rules below.
+
+Submission validation (2026-12-14): every default code cell executed successfully in a
+fresh local CPU Jupyter kernel, including the charts and one-image demo. The saved
+1,013-image test results were verified without repeating held-out inference. A temporary
+two-epoch check on four training and four validation images verified the enabled training
+branch, frozen encoder, head gradients, validation selection and exact checkpoint reload.
+Temporary validation-image fixtures exercised new report generation, cache reuse, checksum
+rejection and missing-image archive restoration. Full retraining and CUDA/Windows/Colab
+execution were not performed. The original notebook and existing published artifacts were
+preserved; the submission adds `evaluation/test_summary.png`.
+
 ## Project
 
 Build a model that identifies a Pokémon from a full image. A pretrained Vision Transformer (ViT) extracts visual features, and an MLP classification head predicts a name from the dataset's classes.
