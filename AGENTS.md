@@ -88,6 +88,20 @@ Save `test_metrics.json`, `per_class_metrics.csv`, `test_predictions.csv`, confu
 
 **Handoff:** verified metrics/figures, error examples, and limitations for Person 4. Do not invent results or tune against the test score.
 
+Person 3's Phase 4 handoff is integrated in the shared notebook and `evaluation/`. The saved
+held-out results cover 1,013 images across 150 classes: top-1 accuracy 79.37%, macro-F1
+0.7907, and top-3 accuracy 92.20%. `test_metrics.json` records checkpoint/prediction
+checksums and the original evaluation environment. Run **Phase 0 → 4.1 → 4.3** to reload
+and plot saved predictions without repeating inference; 4.2 performs inference and must
+have a documented reason before any test rerun. Use validation while developing changes.
+
+Integration verification (2026-12-14) checked notebook format/Python syntax, artifact
+checksums, manifest/class alignment, all eight overall metrics and all 150 per-class rows.
+Fresh Phase 0 → 4.1 loading and all 4.3 plotting cells passed locally; plots were regenerated
+in temporary storage to preserve the original handoff files. A two-image validation
+inference check passed. No training, downloads, or held-out test inference were repeated.
+The full fresh-kernel workflow, Phase 5, CUDA, and Colab remain for final review.
+
 ## Phase 5 — Explain and demonstrate
 
 **Person 4 owns; everyone contributes; Person 2 helps with inference.** Complete the notebook's problem, dataset, method, results, errors, limitations, references, and contributions. Use saved Phase 4 figures. Add a one-image demo that reloads the model without retraining and shows the predicted name, optionally with top-three scores. Scores are not guaranteed certainty; unfamiliar images may still receive a known-class prediction.
@@ -119,6 +133,6 @@ Preserve the three-folder structure and single notebook. Work within the request
 - [x] Phase 1 — Inspect and approve data
 - [x] Phase 2 — Prepare data
 - [ ] Phase 3 — Build and train
-- [ ] Phase 4 — Evaluate and plot
+- [x] Phase 4 — Evaluate and plot
 - [ ] Phase 5 — Explain and demonstrate
 - [ ] Phase 6 — Final review

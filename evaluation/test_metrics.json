@@ -1,0 +1,60 @@
+{
+  "prediction_artifact": {
+    "file": "test_predictions.csv",
+    "sha256": "a552e85dfcab0d5819fa838577477f1624a7ecedf0675fbf1de1bfa4d185d603",
+    "hash_convention": "SHA-256 of CSV bytes after normalizing CRLF to LF"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "timm": "1.0.32",
+      "numpy": "2.5.4",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "scikit-learn": "1.10.0",
+      "pillow": "13.0.0",
+      "ipykernel": "7.4.0"
+    },
+    "device": "cpu",
+    "cuda_runtime": null
+  },
+  "evaluation_split": "test",
+  "checkpoint": {
+    "file": "best_model.pt",
+    "sha256": "e7a0b0105fb99dc7d5741914bba3b43e46e51119ccbf5c5374756efce3dce22a",
+    "model_id": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+    "selected_epoch": 12
+  },
+  "sample_count": 1013,
+  "inference_seconds": 31.984659500420094,
+  "majority_class": {
+    "index": 138,
+    "name": "Venusaur",
+    "training_count": 46,
+    "tie_break": "lowest saved class index"
+  },
+  "metrics": {
+    "accuracy": 0.7936821322803553,
+    "top3_accuracy": 0.9220138203356367,
+    "macro_f1": 0.7907325676273044,
+    "macro_precision": 0.8323080438080437,
+    "macro_recall": 0.7921005291005291,
+    "weighted_f1": 0.7916265117194827,
+    "mean_cross_entropy": 0.7434532725449544,
+    "majority_baseline_accuracy": 0.009871668311944718
+  },
+  "metric_definitions": {
+    "accuracy": "Fraction with top-1 prediction equal to the true class.",
+    "top3_accuracy": "Fraction with the true class among the three highest softmax scores.",
+    "macro_f1": "Unweighted mean of per-class F1 over all saved classes; zero_division=0.",
+    "macro_precision": "Unweighted mean of per-class precision over all saved classes; zero_division=0.",
+    "macro_recall": "Unweighted mean of per-class recall over all saved classes; zero_division=0.",
+    "weighted_f1": "Per-class F1 weighted by true support; zero_division=0.",
+    "mean_cross_entropy": "Mean per-image cross-entropy calculated from raw logits.",
+    "majority_baseline_accuracy": "Accuracy of always predicting the most frequent training class.",
+    "per_class": "Precision, recall, F1 and true support in saved class order; zero_division=0.",
+    "softmax_scores": "Model softmax outputs; not calibrated certainty."
+  }
+}
