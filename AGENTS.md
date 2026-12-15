@@ -40,6 +40,21 @@ legacy dictionary payloads, empty selections and invalid-image handling passed u
 validation images only. No full training or held-out test inference was performed. Colab
 and browser-side widget rendering remain unverified.
 
+The separate `evaluation/demo.html` is a compact browser demo, with upload/drop, three
+embedded validation examples, preview and top-three scores. It embeds the selected model
+converted to ONNX and loads ONNX Runtime Web 1.22.0 from a CDN, so prediction requires
+internet access for the runtime. No Python/server is needed and images stay in the browser.
+Usage and limitations are in `evaluation/demo_README.md`. Neither submission notebook
+contains HTML/PDF generation, and neither depends on this optional page.
+
+Browser-demo checks (2026-12-15): the embedded ONNX model matched PyTorch top-1 on 20
+validation images (maximum logit difference 0.000048). In Chromium, all 20 top-three
+predictions agreed with the notebook, with maximum score difference below 0.000026.
+Additional portrait, landscape, grayscale, opaque PNG and EXIF-rotated JPEG checks passed.
+Upload, repeat selection, invalid input, drag/drop, responsive layout and blocked-runtime
+recovery passed; network requests were limited to CDN runtime GETs. No test-set inference,
+model training or notebook edits were involved.
+
 Submission validation (2026-12-14): every default code cell executed successfully in a
 fresh local CPU Jupyter kernel, including the charts and one-image demo. The saved
 1,013-image test results were verified without repeating held-out inference. A temporary
