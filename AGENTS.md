@@ -24,6 +24,22 @@ trains a fresh head with the frozen encoder and saves a separate timestamped run
 `evaluation/`. Evaluation for a new run records its reason and does not tune on test data.
 Keep all other folder and artifact-integrity rules below.
 
+Both professor-facing notebooks implement the explanation/demo part of Phase 5 as a
+compact Section 7: **7.1** prepares shared inference, **7.2** predicts a local image
+(a validation example by default), and **7.3** displays a direct image-upload control.
+Path and uploaded-byte inputs share the loaded model, deterministic preprocessing and
+top-three display. Setup installs `ipywidgets` when missing. Run All finishes without
+waiting for an upload; callbacks perform inference only when a file is selected. Uploads
+do not alter the dataset or saved evaluation. PDF/HTML generation remains outside these
+two editions, and the standalone bootstrap is unchanged.
+
+Demo verification (2026-12-15): both default workflows passed in fresh local CPU Jupyter
+kernels, including a standalone run starting with only its notebook in a temporary folder.
+Path and in-memory predictions matched exactly. Actual widget callbacks, repeated uploads,
+legacy dictionary payloads, empty selections and invalid-image handling passed using
+validation images only. No full training or held-out test inference was performed. Colab
+and browser-side widget rendering remain unverified.
+
 Submission validation (2026-12-14): every default code cell executed successfully in a
 fresh local CPU Jupyter kernel, including the charts and one-image demo. The saved
 1,013-image test results were verified without repeating held-out inference. A temporary
