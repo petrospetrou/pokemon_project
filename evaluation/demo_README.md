@@ -14,7 +14,7 @@ model and test samples. New notebook training runs do not automatically replace 
 Every selected image runs fresh inference; test browsing does not modify the saved metrics.
 
 The model recognises the dataset's 150 classes. Other Pokémon and unrelated images still
-receive a known-class prediction. Scores are not calibrated certainty. The notebooks remain
+receive a known-class prediction. Scores are not calibrated certainty. The notebook remains
 the reference implementation; browser decoding can differ for transparent pictures.
 
 Validation on 2026-12-15: Chromium's top three matched the notebook on 20 validation images
