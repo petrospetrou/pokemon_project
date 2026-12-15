@@ -4,6 +4,8 @@ data/*.json text eol=lf
 evaluation/*.csv text eol=lf
 evaluation/*.json text eol=lf
 notebooks/*.ipynb text eol=lf
+evaluation/*.html text eol=lf
+requirements.txt text eol=lf
 
 # Never apply text conversion to images, weights, or release bundles.
 *.png binary
