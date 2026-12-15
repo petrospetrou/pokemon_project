@@ -40,8 +40,10 @@ legacy dictionary payloads, empty selections and invalid-image handling passed u
 validation images only. No full training or held-out test inference was performed. Colab
 and browser-side widget rendering remain unverified.
 
-The separate `evaluation/demo.html` is a compact browser demo, with upload/drop, three
-embedded validation examples, preview and top-three scores. It embeds the selected model
+The separate `evaluation/demo.html` is a compact browser demo, with upload/drop, all 1,013
+embedded test images, preview and top-three scores. The test selector provides a Pokémon
+filter, an image chooser, previous/next arrows and random selection within the filter.
+It embeds the selected model
 converted to ONNX and loads ONNX Runtime Web 1.22.0 from a CDN, so prediction requires
 internet access for the runtime. No Python/server is needed and images stay in the browser.
 Usage and limitations are in `evaluation/demo_README.md`. Neither submission notebook
@@ -54,6 +56,14 @@ Additional portrait, landscape, grayscale, opaque PNG and EXIF-rotated JPEG chec
 Upload, repeat selection, invalid input, drag/drop, responsive layout and blocked-runtime
 recovery passed; network requests were limited to CDN runtime GETs. No test-set inference,
 model training or notebook edits were involved.
+
+The subsequent full-test-catalogue update (2026-12-15) checked every embedded test ID,
+class label and original image byte against the fixed manifest. Browser checks covered
+first/last samples, navigation boundaries, class filtering, filtered random selection and
+upload recovery. A few fixed-model test-image inferences were performed specifically to
+verify the user-requested test browser; no aggregate test evaluation was repeated, no
+metrics files were changed and no tuning was performed. Model and preprocessing are
+unchanged from the previously validated HTML demo.
 
 Submission validation (2026-12-14): every default code cell executed successfully in a
 fresh local CPU Jupyter kernel, including the charts and one-image demo. The saved
