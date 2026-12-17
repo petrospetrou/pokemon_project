@@ -25,6 +25,16 @@ resolution also passed for Python 3.11. Run All passed in a fresh local CPU kern
 copy containing only the final project files and no downloaded images/cache. Upload callbacks
 and a small optional-training/reload check passed. Full retraining was not repeated.
 
+Split-procedure checks (2026-12-17): all eight combinations of existing/missing manifest,
+mapping and exclusion files passed, reproducing the committed bytes without overwriting existing
+records. Changed-input checks rejected inconsistent records before writing. Run All passed in a
+fresh CPU kernel from a copy with no images/cache and all three split records removed. Saved
+metrics were verified; inference checks used validation images. A two-epoch four-train/four-validation
+fixture checked head gradients, frozen encoder weights, validation selection and exact reload;
+upload checks covered both widget value formats, invalid images and empty input. Official
+data/model/results/demo bytes were unchanged. Full training and held-out test inference were not
+repeated for this change.
+
 ## Install and open
 
 Download the [main-branch ZIP](https://github.com/petrospetrou/pokemon_project/archive/refs/heads/main.zip)
@@ -84,8 +94,13 @@ a random image from the full dataset, and display an upload control. It does not
 not repeat full test evaluation when the saved predictions pass their checks.
 
 The first image download retrieves about 66 MB of pinned source archives. Images and caches
-stay in `data/` and are reused. The fixed project splits are preserved; running the notebook does
-not rebuild or alter them.
+stay in `data/` and are reused. Dataset sections **2.1–2.4** include the original split-generation
+procedure: apply the recorded duplicate/label reviews and assign whole groups within each class
+to 70/15/15 targets using seed 42. Existing split records are reused. If the manifest, class mapping
+or exclusions file is missing, the notebook recreates it from the pinned archive listings and
+committed audit/review records. Recreated manifest/mapping hashes must match the selected model,
+and existing records must agree before any missing file is written. Existing files are never
+overwritten; the recorded audit and human decisions remain required inputs.
 
 ## Try your own image
 
