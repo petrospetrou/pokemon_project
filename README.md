@@ -80,8 +80,8 @@ SKIP_TRAINING = True
 
 The notebook will prepare dependencies, retrieve missing images, verify the fixed splits and
 checkpoint, load the trained model, verify/display saved test results, draw the figures, predict
-a validation example, and display an upload control. It does not wait for an upload and does
-not repeat test inference when the saved predictions pass their checks.
+a random image from the full dataset, and display an upload control. It does not wait for an upload and does
+not repeat full test evaluation when the saved predictions pass their checks.
 
 The first image download retrieves about 66 MB of pinned source archives. Images and caches
 stay in `data/` and are reused. The fixed project splits are preserved; running the notebook does
