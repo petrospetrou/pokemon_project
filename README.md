@@ -35,6 +35,16 @@ upload checks covered both widget value formats, invalid images and empty input.
 data/model/results/demo bytes were unchanged. Full training and held-out test inference were not
 repeated for this change.
 
+Development-workflow restoration checks (2026-12-17): the full 6,991-image source audit was
+recomputed, matching the recorded summary, duplicate pairs/groups and available original
+inventory fields. A fresh CPU Run All passed from a copy with no images/cache and missing split
+records; the optional audit/experiment runs stayed skipped. Two-epoch four-train/four-validation
+fixtures exercised the upstream pretrained initialization, baseline, both regularization trials,
+fresh per-run loaders, independent reloads, comparison and protected winner adoption. The ordinary
+single-run training path, checkpoint tie-breaking and upload callbacks also passed. Official
+data/model/results/demo bytes were preserved. Full 45-epoch experiment training and held-out
+test inference were not repeated; all model-inference checks used validation images.
+
 ## Install and open
 
 Download the [main-branch ZIP](https://github.com/petrospetrou/pokemon_project/archive/refs/heads/main.zip)
@@ -89,7 +99,8 @@ SKIP_TRAINING = True
 ```
 
 The notebook will prepare dependencies, retrieve missing images, verify the fixed splits and
-checkpoint, load the trained model, verify/display saved test results, draw the figures, predict
+checkpoint, display the recorded audit and an augmented training batch, load the trained model,
+verify/display saved test results, draw the figures, predict
 a random image from the full dataset, and display an upload control. It does not wait for an upload and does
 not repeat full test evaluation when the saved predictions pass their checks.
 
@@ -124,6 +135,54 @@ New model/configuration/history, evaluation and figure files receive a unique `s
 prefix in `evaluation/`. They are ignored by Git and do not overwrite the supplied model or
 official results. A new model receives a fresh test evaluation with its reason recorded.
 The HTML demo contains the fixed selected model and does not automatically adopt new runs.
+
+## Original development workflow
+
+The notebook includes executable code and explanations for the original work, alongside the
+saved evidence. Run All defines the optional reproduction functions without calling them.
+
+- **Dataset sections 2.8–2.13:** original source README/ZIP download, full 6,991-image inventory,
+  corruption/dimension/colour/blankness checks, MD5 checks, plain/mirrored perceptual hashes,
+  duplicate grouping, source class balance and review galleries. The recorded human decisions
+  still determine exclusions; a computer rerun does not replace those judgements.
+- **Model section 3.1:** deterministic validation preprocessing, batch-label alignment and a
+  displayed augmented training batch.
+- **Training sections 4.2–4.7:** forward/backward gradient probe, original baseline initialization
+  from upstream pretrained weights, baseline training, dropout/weight-decay trials, independent
+  validation reload checks, candidate comparison and selection of a winning artifact triple.
+
+To repeat the raw-image audit after its definitions, call:
+
+```python
+audit_run = reproduce_data_audit()
+```
+
+It reuses or downloads all original images and source statements, reproduces the recorded
+summary/pair table, and saves new evidence under ignored `data/cache/development_audit_<timestamp>/`.
+It never overwrites official audit, review or split records. ImageHash 4.3.2 is included in
+`requirements.txt` for the original perceptual-hash computation.
+
+To repeat the original model experiment after the training definitions, set the existing
+`SKIP_TRAINING = False` and explicitly call:
+
+```python
+development_experiment = reproduce_training_comparison()
+```
+
+This separate experiment trains the original baseline (dropout 0.2, weight decay 0.0001, 15 epochs
+without early stopping), then dropout 0.4 and weight-decay 0.01 alternatives with patience 4.
+Each alternative changes one baseline setting and starts with a fresh head and the same frozen
+encoder. It can take up to 45 training epochs, plus validation/reload checks. It may download
+upstream pretrained weights. The ordinary Run All with `SKIP_TRAINING = False` still performs
+only the single selected-setting run described above.
+
+The experiment compares validation metrics, retains the baseline on an exact run tie, and
+copies the winner into new `submission_…_comparison_selected_…` files. Candidate checkpoints,
+histories, configurations, comparison and selection records stay directly in `evaluation/`
+and are ignored by Git. It returns the chosen paths without changing the model used by the
+remaining notebook cells. It does not evaluate the test split or replace the submitted model,
+historical comparison or HTML demo. Fresh scores are new-run results; historical scores are
+not claimed to repeat exactly across initialization order, devices or package versions.
 
 ## Results and files
 

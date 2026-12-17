@@ -12,6 +12,12 @@ JupyterLab, the kernel and upload controls. Keep the notebook's automatic missin
 installation aligned with this file. Do not add extra execution switches: the only user
 training switch is `SKIP_TRAINING`, which defaults to `True`.
 
+Keep the original dataset-audit and baseline/regularization experiment procedures visible as
+documented executable notebook functions. `reproduce_data_audit()` writes new evidence under
+ignored `data/cache/`; `reproduce_training_comparison()` writes separate `submission_…_` runs.
+Run All defines these optional functions and displays historical evidence without calling them.
+The ordinary `SKIP_TRAINING = False` path still trains one head with the selected settings.
+
 ## Data and model invariants
 
 - Use `keremberke/pokemon-classification`, revision
