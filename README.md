@@ -1,57 +1,23 @@
 # Who’s That Pokémon?
 
-Identify a Pokémon from a full image using a pretrained **ViT-Tiny** encoder and an MLP
-classifier. This submission supports **150 dataset classes** and includes the trained model,
-fixed data splits, verified evaluation results, and image demos.
-
-**Start here:** [the notebook](notebooks/whos_that_pokemon.ipynb). Run it from top to bottom;
-no training is required by default.
+Identify a Pokémon from a full image using a pretrained **ViT-Tiny** encoder and an MLP classifier. The project supports **150 Pokémon classes** and includes the trained model, fixed dataset splits, evaluation results and interactive image demos.
 
 ## Requirements
 
-- **Python 3.11 or newer** and a Jupyter kernel using the installed dependencies.
+- **Python 3.11 or newer** with a Jupyter kernel.
 - **CPU is sufficient**; a GPU is optional.
-- Internet for package installation and the first image download. The saved model and data
-  metadata are included. After setup and image retrieval, the default notebook can run offline.
-- All Python dependencies are listed in [requirements.txt](requirements.txt). The notebook
-  also installs missing core dependencies from this file.
+- Internet access for dependency installation and the initial dataset download (approximately 66 MB).
+- Python dependencies are listed in [requirements.txt](requirements.txt).
 
-The saved configurations record the original training/evaluation versions. The final workflow
-is checked on a local CPU environment; Windows, macOS, GPU and Colab execution are not claimed
-as verified.
+The trained model and dataset metadata are included. After setup and image retrieval, the default notebook workflow can run offline.
 
-Final checks (2026-12-15): requirements installation and `pip check` passed; dependency
-resolution also passed for Python 3.11. Run All passed in a fresh local CPU kernel from a
-copy containing only the final project files and no downloaded images/cache. Upload callbacks
-and a small optional-training/reload check passed. Full retraining was not repeated.
-
-Split-procedure checks (2026-12-17): all eight combinations of existing/missing manifest,
-mapping and exclusion files passed, reproducing the committed bytes without overwriting existing
-records. Changed-input checks rejected inconsistent records before writing. Run All passed in a
-fresh CPU kernel from a copy with no images/cache and all three split records removed. Saved
-metrics were verified; inference checks used validation images. A two-epoch four-train/four-validation
-fixture checked head gradients, frozen encoder weights, validation selection and exact reload;
-upload checks covered both widget value formats, invalid images and empty input. Official
-data/model/results/demo bytes were unchanged. Full training and held-out test inference were not
-repeated for this change.
-
-Development-workflow restoration checks (2026-12-17): the full 6,991-image source audit was
-recomputed, matching the recorded summary, duplicate pairs/groups and available original
-inventory fields. A fresh CPU Run All passed from a copy with no images/cache and missing split
-records; the optional audit/experiment runs stayed skipped. Two-epoch four-train/four-validation
-fixtures exercised the upstream pretrained initialization, baseline, both regularization trials,
-fresh per-run loaders, independent reloads, comparison and protected winner adoption. The ordinary
-single-run training path, checkpoint tie-breaking and upload callbacks also passed. Official
-data/model/results/demo bytes were preserved. Full 45-epoch experiment training and held-out
-test inference were not repeated; all model-inference checks used validation images.
+The notebook has been verified in a fresh local CPU environment, including dataset split regeneration, saved evaluation metrics, image uploads and small-scale training checks.
 
 ## Install and open
 
-Download the [main-branch ZIP](https://github.com/petrospetrou/pokemon_project/archive/refs/heads/main.zip)
-and extract it, or clone the repository. Open a terminal in the extracted project folder,
-where `requirements.txt` is located. These commands create an isolated environment, install
-the dependencies, and register an explicit notebook kernel. Windows/Linux commands use
-CPU PyTorch to avoid requiring a GPU installation.
+Download the [main-branch ZIP](https://github.com/petrospetrou/pokemon_project/archive/refs/heads/main.zip) and extract it, or clone the repository.
+
+Open a terminal in the project folder containing `requirements.txt`. The following commands create an isolated environment, install dependencies and register a dedicated Jupyter kernel.
 
 **Windows — PowerShell:**
 
@@ -85,147 +51,260 @@ python3 -m venv .venv
 .venv/bin/python -m jupyter lab notebooks/whos_that_pokemon.ipynb
 ```
 
-If you already have a compatible PyTorch installation, keep it and skip the CPU-PyTorch
-command. The remaining packages can be installed with `python -m pip install -r requirements.txt`
-in that environment. Keep the three project folders together.
+The Windows and Linux commands install CPU-only PyTorch. If you already have a compatible PyTorch installation, you can keep it and install the remaining dependencies in your existing environment.
+
+Keep the `notebooks/`, `data/` and `evaluation/` folders together.
 
 ## Run All
 
-Select the **Pokemon Project** kernel, then choose **Run → Run All Cells**. Leave this setting
-in the training section at its default:
+Select the **Pokemon Project** kernel and choose **Run → Run All Cells**.
+
+Leave the following setting in the training section at its default:
 
 ```python
 SKIP_TRAINING = True
 ```
 
-The notebook will prepare dependencies, retrieve missing images, verify the fixed splits and
-checkpoint, display the recorded audit and an augmented training batch, load the trained model,
-verify/display saved test results, draw the figures, predict
-a random image from the full dataset, and display an upload control. It does not wait for an upload and does
-not repeat full test evaluation when the saved predictions pass their checks.
+The notebook will:
 
-The first image download retrieves about 66 MB of pinned source archives. Images and caches
-stay in `data/` and are reused. Dataset sections **2.1–2.4** include the original split-generation
-procedure: apply the recorded duplicate/label reviews and assign whole groups within each class
-to 70/15/15 targets using seed 42. Existing split records are reused. If the manifest, class mapping
-or exclusions file is missing, the notebook recreates it from the pinned archive listings and
-committed audit/review records. Recreated manifest/mapping hashes must match the selected model,
-and existing records must agree before any missing file is written. Existing files are never
-overwritten; the recorded audit and human decisions remain required inputs.
+1. Prepare dependencies and retrieve missing dataset images.
+2. Verify the fixed dataset splits and model checkpoint.
+3. Display the dataset audit and an augmented training batch.
+4. Load the trained model.
+5. Verify and display the saved test results and evaluation figures.
+6. Predict a random image from the full dataset.
+7. Display an interactive image upload control.
+
+The notebook does not wait for an upload or repeat full test evaluation when the saved predictions pass verification.
+
+Downloaded images and caches are stored in `data/` and reused on subsequent runs.
+
+### Dataset split regeneration
+
+The notebook reuses the fixed dataset splits by default. If any split record is missing, sections **2.1–2.4** recreate it using the original group-aware 70/15/15 splitting procedure, seed 42 and committed audit/review records.
 
 ## Try your own image
 
-After Run All, use **7.2** to set a local image path, or **7.3** to upload a picture directly.
-Both run fresh inference with the loaded model and show the image, predicted name and three
-highest softmax scores. The upload control requires a live notebook kernel.
+After running the notebook, use either:
 
-For a separate browser demo, download/open [evaluation/demo.html](evaluation/demo.html).
-It includes the selected model and all **1,013 test images**, with class filtering, navigation,
-random selection and upload. No Python or local server is needed; internet is required to load
-the browser runtime. See [demo instructions](evaluation/demo_README.md). The file is about
-43 MB because it contains the model and sample images.
+- **Section 7.2:** Provide a local image path.
+- **Section 7.3:** Upload an image directly through the interactive widget.
+
+Both options perform fresh inference and display the image, predicted Pokémon name and three highest softmax scores.
+
+The upload widget requires a live notebook kernel.
+
+### Browser demo
+
+For a standalone demonstration, download and open [evaluation/demo.html](evaluation/demo.html).
+
+The browser demo includes:
+
+- The selected trained model.
+- All **1,013 test images**.
+- Class filtering and image navigation.
+- Random image selection.
+- Custom image uploads and predictions.
+
+No Python installation or local server is required. Internet access is needed to load the browser runtime.
+
+See the [demo instructions](evaluation/demo_README.md) for further details.
+
+## Results
+
+The submitted ViT-Tiny model was evaluated on a held-out test set containing **1,013 images across 150 classes**.
+
+| Metric | Result |
+| --- | ---: |
+| Test accuracy | **79.37%** |
+| Top-3 accuracy | **92.20%** |
+| Macro-F1 | **0.7907** |
+| Macro-precision | 0.8323 |
+| Macro-recall | 0.7921 |
+| Weighted F1 | 0.7916 |
+| Majority-class baseline accuracy | 0.99% |
+
+These results are stored in [test_metrics.json](evaluation/test_metrics.json) and verified against the recorded sample-level predictions.
+
+The selected checkpoint was chosen using validation macro-F1, with validation accuracy breaking ties. The test set was not used for original model selection.
+
+### Learning curves
+
+![Training and validation learning curves](evaluation/learning_curves.png)
+
+### Test performance
+
+![Test performance summary](evaluation/test_summary.png)
+
+### Prediction examples
+
+![Example model predictions](evaluation/prediction_examples.png)
+
+Additional evaluation figures, confusion matrices and per-class metrics are available in the `evaluation/` folder.
 
 ## Optional training
 
-Set `SKIP_TRAINING = False` and run the notebook again. This resets and trains the MLP head;
-the pretrained encoder remains frozen. The best checkpoint is chosen using **validation
-macro-F1**, with validation accuracy breaking ties. Test data is not used for model selection.
+To train a new classifier, change the training setting to:
 
-New model/configuration/history, evaluation and figure files receive a unique `submission_…_`
-prefix in `evaluation/`. They are ignored by Git and do not overwrite the supplied model or
-official results. A new model receives a fresh test evaluation with its reason recorded.
-The HTML demo contains the fixed selected model and does not automatically adopt new runs.
+```python
+SKIP_TRAINING = False
+```
+
+Then run the notebook again.
+
+This resets and trains the MLP classification head while keeping the pretrained ViT-Tiny encoder frozen. The best checkpoint is selected using validation macro-F1, with validation accuracy breaking ties.
+
+New checkpoints, configurations, training histories, evaluation results and figures receive a unique `submission_…_` prefix in `evaluation/`. These files are ignored by Git and do not overwrite the supplied model or official results.
+
+A newly trained model receives a fresh test evaluation. The reason for the evaluation is recorded.
+
+The standalone HTML demo continues to use the original selected model and does not automatically adopt newly trained checkpoints.
 
 ## Original development workflow
 
-The notebook includes executable code and explanations for the original work, alongside the
-saved evidence. Run All defines the optional reproduction functions without calling them.
+The notebook preserves the original development methodology alongside the saved results. Optional reproduction functions are defined during Run All but are not executed automatically.
 
-- **Dataset sections 2.8–2.13:** original source README/ZIP download, full 6,991-image inventory,
-  corruption/dimension/colour/blankness checks, MD5 checks, plain/mirrored perceptual hashes,
-  duplicate grouping, source class balance and review galleries. The recorded human decisions
-  still determine exclusions; a computer rerun does not replace those judgements.
-- **Model section 3.1:** deterministic validation preprocessing, batch-label alignment and a
-  displayed augmented training batch.
-- **Training sections 4.2–4.7:** forward/backward gradient probe, original baseline initialization
-  from upstream pretrained weights, baseline training, dropout/weight-decay trials, independent
-  validation reload checks, candidate comparison and selection of a winning artifact triple.
-- **Training section 4.10:** six follow-up runs made after submission (label smoothing, stronger
-  augmentation, cosine learning rate, a ViT-Small encoder, and ViT-Small with cosine), each
-  selected on validation and then evaluated once on the test set, plus a ten-seed check of the
-  cosine schedule. ViT-Small with cosine reaches 87.07% test accuracy and 0.8713 macro-F1. The
-  submitted model and its results are unchanged.
+### Dataset audit
 
-To repeat the raw-image audit after its definitions, call:
+Sections **2.8–2.13** contain the original dataset investigation, including:
+
+- Inventory of all 6,991 source images.
+- Image corruption, dimensions, colour and blankness checks.
+- Exact duplicate detection using MD5.
+- Perceptual hashing of original and mirrored images.
+- Duplicate grouping and class distribution analysis.
+- Image review galleries.
+
+To reproduce the original audit, run the following after the relevant function definitions:
 
 ```python
 audit_run = reproduce_data_audit()
 ```
 
-It reuses or downloads all original images and source statements, reproduces the recorded
-summary/pair table, and saves new evidence under ignored `data/cache/development_audit_<timestamp>/`.
-It never overwrites official audit, review or split records. ImageHash 4.3.2 is included in
-`requirements.txt` for the original perceptual-hash computation.
+The function retrieves or reuses the original source images and reproduces the recorded audit summary and duplicate-pair table.
 
-To repeat the original model experiment after the training definitions, set the existing
-`SKIP_TRAINING = False` and explicitly call:
+New audit evidence is saved under:
+
+```text
+data/cache/development_audit_<timestamp>/
+```
+
+Official audit, review and split records are not overwritten. Recorded human review decisions remain necessary for determining exclusions.
+
+### Model development and training experiments
+
+Section **3.1** covers validation preprocessing, batch-label alignment and training augmentation.
+
+Sections **4.2–4.7** contain the original training methodology, including gradient checks, pretrained encoder initialization, baseline training, regularization experiments, independent checkpoint reloads and validation-based model selection.
+
+To reproduce the original training comparison, set `SKIP_TRAINING = False` and explicitly call:
 
 ```python
 development_experiment = reproduce_training_comparison()
 ```
 
-This separate experiment trains the original baseline (dropout 0.2, weight decay 0.0001, 15 epochs
-without early stopping), then dropout 0.4 and weight-decay 0.01 alternatives with patience 4.
-Each alternative changes one baseline setting and starts with a fresh head and the same frozen
-encoder. It can take up to 45 training epochs, plus validation/reload checks. It may download
-upstream pretrained weights. The ordinary Run All with `SKIP_TRAINING = False` still performs
-only the single selected-setting run described above.
+The experiment compares three configurations:
 
-The experiment compares validation metrics, retains the baseline on an exact run tie, and
-copies the winner into new `submission_…_comparison_selected_…` files. Candidate checkpoints,
-histories, configurations, comparison and selection records stay directly in `evaluation/`
-and are ignored by Git. It returns the chosen paths without changing the model used by the
-remaining notebook cells. It does not evaluate the test split or replace the submitted model,
-historical comparison or HTML demo. Fresh scores are new-run results; historical scores are
-not claimed to repeat exactly across initialization order, devices or package versions.
+| Configuration | Dropout | Weight decay |
+| --- | ---: | ---: |
+| Original baseline | 0.2 | 0.0001 |
+| Increased dropout | 0.4 | 0.0001 |
+| Increased weight decay | 0.2 | 0.01 |
 
-## Results and files
+The baseline trains for 15 epochs without early stopping. The two regularization alternatives use early stopping with patience 4.
 
-The selected checkpoint achieved **79.37% test accuracy**, **0.7907 macro-F1** and **92.20%
-top-3 accuracy** on 1,013 images across 150 classes. The majority-training-class baseline
-achieved 0.99% accuracy. These are the saved results, checked against their recorded predictions.
+Each configuration starts with a fresh classification head and the same frozen pretrained encoder. The complete comparison can require up to 45 training epochs, plus validation and checkpoint reload checks.
+
+The winning configuration is selected using validation metrics and saved separately. The baseline is retained on an exact run tie.
+
+This experiment does not evaluate the test set, replace the submitted model or change the historical comparison and browser demo.
+
+Historical results are not guaranteed to repeat exactly across devices, initialization order or package versions.
+
+## Post-submission experiments
+
+Following the original submission, six additional experiments investigated improvements to the training configuration and encoder architecture.
+
+| Configuration | Test accuracy | Macro-F1 |
+| --- | ---: | ---: |
+| ViT-Tiny baseline rerun | 78.58% | 0.7817 |
+| ViT-Tiny + label smoothing | 77.79% | 0.7737 |
+| ViT-Tiny + stronger augmentation | 80.26% | 0.8002 |
+| ViT-Tiny + cosine learning rate | 81.64% | 0.8152 |
+| ViT-Small | 86.28% | 0.8631 |
+| **ViT-Small + cosine learning rate** | **87.07%** | **0.8713** |
+
+The best-performing follow-up configuration achieved:
+
+- **87.07% test accuracy**
+- **95.76% top-3 accuracy**
+- **0.8713 macro-F1**
+- **7.70 percentage points higher accuracy** than the submitted ViT-Tiny model.
+
+Each follow-up checkpoint was selected using validation metrics before being evaluated on the test set.
+
+A ten-seed validation comparison also investigated the consistency of cosine learning-rate scheduling.
+
+Further details are available in notebook section **4.10** and the following files:
+
+- [Follow-up experiment comparison](evaluation/followup_comparison.csv)
+- [Ten-seed comparison](evaluation/followup_seed_check.csv)
+- [Project walkthrough](evaluation/Project%20Walkthrough.pdf)
+
+These experiments are separate from the original submission. The supplied ViT-Tiny checkpoint, official evaluation results and browser demo remain unchanged. Follow-up model checkpoints are not included in the repository.
+
+## Dataset
+
+Images originate from the pinned [Hugging Face Pokémon classification dataset](https://huggingface.co/datasets/keremberke/pokemon-classification/tree/a0b014ffa0bf56b0a490676d298b3d73ca52b8d6).
+
+The original dataset contained 6,991 images. Following the dataset audit and review process, 90 images were excluded, leaving 6,901 images across 150 classes.
+
+| Split | Images |
+| --- | ---: |
+| Training | 4,832 |
+| Validation | 1,056 |
+| Test | 1,013 |
+| **Total** | **6,901** |
+
+The dataset was divided using a class-aware, group-based splitting procedure with 70/15/15 targets and seed 42. Related duplicate images remain within the same split to reduce data leakage.
+
+The fixed manifest, class mapping, audit records and exclusion decisions are included in `data/`.
+
+## Repository contents
 
 | Location | Contents |
 | --- | --- |
-| `notebooks/whos_that_pokemon.ipynb` | The single complete notebook. |
-| `data/` | Fixed manifest/mapping, audit and exclusion records; downloaded images/cache are ignored. |
-| `evaluation/best_model.pt` | Selected checkpoint, including the frozen encoder and trained head. |
-| `evaluation/model_config.json`, `training_history.csv`, `checkpoint_manifest.json` | Architecture/preprocessing/settings, history, and model/provenance hashes. |
-| `evaluation/model_comparison.csv` | Historical validation comparison supporting model selection. |
-| `evaluation/followup_comparison.csv`, `followup_seed_check.csv` | Follow-up runs made after submission with validation and test scores, and the ten-seed schedule check (notebook section 4.10). They do not change the selected model. |
-| `evaluation/test_metrics.json`, `per_class_metrics.csv`, `test_predictions.csv` | Final scores, per-class results and sample-level predictions. |
-| `evaluation/*.png` | Final learning curves, test summary, confusion matrices and error examples. |
-| `evaluation/demo.html`, `demo_README.md` | Independent browser demo and usage instructions. |
+| `notebooks/whos_that_pokemon.ipynb` | Complete project notebook, including development methodology, training, evaluation and demonstrations. |
+| `data/` | Fixed dataset manifest, class mapping, audit and exclusion records. |
+| `evaluation/best_model.pt` | Selected ViT-Tiny checkpoint containing the frozen encoder and trained classifier. |
+| `evaluation/model_config.json` | Model architecture, preprocessing and training configuration. |
+| `evaluation/checkpoint_manifest.json` | Checkpoint fingerprints and provenance. |
+| `evaluation/training_history.csv` | Selected model's training history. |
+| `evaluation/model_comparison.csv` | Original validation-based model comparison. |
+| `evaluation/test_metrics.json` | Official test evaluation results. |
+| `evaluation/test_predictions.csv` | Sample-level test predictions. |
+| `evaluation/per_class_metrics.csv` | Per-class precision, recall, F1 and support. |
+| `evaluation/followup_comparison.csv` | Post-submission experiment results. |
+| `evaluation/followup_seed_check.csv` | Ten-seed learning-rate schedule comparison. |
+| `evaluation/*.png` | Learning curves, confusion matrices, performance summaries and prediction examples. |
+| `evaluation/demo.html` | Standalone interactive browser demo. |
+| `evaluation/demo_README.md` | Browser demo instructions. |
+| `evaluation/Project Walkthrough.pdf` | Project walkthrough and experiment results. |
+| `requirements.txt` | Python dependencies. |
 
-Images originally came from the pinned
-[Hugging Face dataset](https://huggingface.co/datasets/keremberke/pokemon-classification/tree/a0b014ffa0bf56b0a490676d298b3d73ca52b8d6).
-The audit corrected the original splits and excluded 90 files, leaving 4,832 training,
-1,056 validation and 1,013 test images. Related duplicate groups stay within one split.
+Downloaded images, caches and newly generated training artifacts are excluded from Git.
 
-The model always chooses one of its 150 supported names, even for unfamiliar images. Softmax
-scores are not calibrated certainty. Independent-source and silhouette performance are unverified.
-References and limitations are explained in the notebook. The pretrained-weight licence is
-retained in [evaluation/pretrained_encoder_LICENSE.txt](evaluation/pretrained_encoder_LICENSE.txt).
+## Limitations
+
+- The model supports 150 dataset classes and always predicts one of those classes, even when given an unfamiliar or unrelated image.
+- The model was developed for full Pokémon images. Silhouette recognition has not been verified.
+- Performance on independent external datasets has not been established.
+- The reported test results apply to the fixed, audited dataset split.
 
 ## Preserved development versions
 
-The complete development record is preserved in the archives below:
+The original development history and submission variants are preserved in the following archives:
 
-- [Team development archive](https://github.com/petrospetrou/pokemon_project/tree/archive/team-development):
-  original phased notebook, full presentation/PDF export code and artifacts, training trials and checkpoints.
-- [Submission variants archive](https://github.com/petrospetrou/pokemon_project/tree/archive/submission-variants):
-  the original, submission and standalone notebooks before this cleanup, plus all experiment artifacts.
-- [Selected-model backup release](https://github.com/petrospetrou/pokemon_project/releases/tag/phase3-vit-tiny-v1).
-
-Use the main branch for assessment; the archives preserve the development record and the
-standalone notebook for notebook-only sharing.
+- [Team development archive](https://github.com/petrospetrou/pokemon_project/tree/archive/team-development) — Original phased notebook, presentation and PDF export artifacts, training trials and checkpoints.
+- [Submission variants archive](https://github.com/petrospetrou/pokemon_project/tree/archive/submission-variants) — Original, submission and standalone notebooks before repository cleanup, alongside experiment artifacts.
+- [Selected-model backup release](https://github.com/petrospetrou/pokemon_project/releases/tag/phase3-vit-tiny-v1) — Backup of the selected model.
