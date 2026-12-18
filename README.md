@@ -150,9 +150,11 @@ saved evidence. Run All defines the optional reproduction functions without call
 - **Training sections 4.2–4.7:** forward/backward gradient probe, original baseline initialization
   from upstream pretrained weights, baseline training, dropout/weight-decay trials, independent
   validation reload checks, candidate comparison and selection of a winning artifact triple.
-- **Training section 4.10:** a saved table of six follow-up runs made after submission (label
-  smoothing, stronger augmentation, cosine learning rate, a ViT-Small encoder, and ViT-Small with
-  cosine). Validation only, one seed each; the selected model and its test results are unchanged.
+- **Training section 4.10:** six follow-up runs made after submission (label smoothing, stronger
+  augmentation, cosine learning rate, a ViT-Small encoder, and ViT-Small with cosine), each
+  selected on validation and then evaluated once on the test set, plus a ten-seed check of the
+  cosine schedule. ViT-Small with cosine reaches 87.07% test accuracy and 0.8713 macro-F1. The
+  submitted model and its results are unchanged.
 
 To repeat the raw-image audit after its definitions, call:
 
@@ -200,7 +202,7 @@ achieved 0.99% accuracy. These are the saved results, checked against their reco
 | `evaluation/best_model.pt` | Selected checkpoint, including the frozen encoder and trained head. |
 | `evaluation/model_config.json`, `training_history.csv`, `checkpoint_manifest.json` | Architecture/preprocessing/settings, history, and model/provenance hashes. |
 | `evaluation/model_comparison.csv` | Historical validation comparison supporting model selection. |
-| `evaluation/followup_comparison.csv` | Six validation-only follow-up runs made after submission (notebook section 4.10). They do not change the selected model. |
+| `evaluation/followup_comparison.csv`, `followup_seed_check.csv` | Follow-up runs made after submission with validation and test scores, and the ten-seed schedule check (notebook section 4.10). They do not change the selected model. |
 | `evaluation/test_metrics.json`, `per_class_metrics.csv`, `test_predictions.csv` | Final scores, per-class results and sample-level predictions. |
 | `evaluation/*.png` | Final learning curves, test summary, confusion matrices and error examples. |
 | `evaluation/demo.html`, `demo_README.md` | Independent browser demo and usage instructions. |

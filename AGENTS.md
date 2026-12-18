@@ -51,10 +51,11 @@ Keep the small historical `evaluation/model_comparison.csv` as validation-select
 context. Official metrics, per-class results, predictions and final figures remain directly
 in `evaluation/`. Do not fabricate scores or present demo outputs as a new benchmark.
 
-`evaluation/followup_comparison.csv` records six validation-only runs made after submission
-(notebook section 4.10). It is context for further work, not a model selection: the runs used
-one seed, never the test set, and their checkpoints are not versioned. Do not present them as
-final results or use them to replace the selected checkpoint without a documented test evaluation.
+`evaluation/followup_comparison.csv` records six runs made after submission (notebook section
+4.10). Each was selected on validation and then evaluated once on the test set on 2026-12-18;
+`evaluation/followup_seed_check.csv` holds the ten-seed, validation-only check of the cosine
+schedule on cached features. Their checkpoints are not versioned and the official checkpoint is
+unchanged. Do not tune further against these test scores.
 
 `evaluation/demo.html` is the optional browser-only demo with all 1,013 test images,
 filtering/navigation, upload, and an embedded ONNX copy of the selected model. Its runtime
